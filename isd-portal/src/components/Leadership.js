@@ -1,4 +1,12 @@
 export async function renderLeadership(container) {
+  const patron = {
+    name: "Dr. Mark Ochieng Oduor",
+    role: "Chairman, Academic Advisory Council",
+    desk: "Ex-Officio Patron",
+    photoUrl: "/dr-mark-oduor.jpg",
+    bio: "Providing senior academic guidance, overseeing research rigor, and bridging ISD with university networks and student diplomacy chapters."
+  };
+
   const leadershipTeam = [
     {
       name: "Trevor Museti",
@@ -28,14 +36,14 @@ export async function renderLeadership(container) {
   const teamMembers = leadershipTeam.slice(1);
 
   // Reusable card rendering template helper
-  const renderCard = (member, isDirector = false) => `
-    <article class="group bg-paper border border-ink-200 rounded-lg p-6 shadow-xs hover:border-bronze-500 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col space-y-5 relative overflow-hidden ${isDirector ? 'max-w-md mx-auto w-full shadow-md border-bronze-500/30' : ''}">
+  const renderCard = (member, isFeatured = false) => `
+    <article class="group bg-paper border border-ink-200 rounded-lg p-6 shadow-xs hover:border-bronze-500 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col space-y-5 relative overflow-hidden ${isFeatured ? 'max-w-md mx-auto w-full shadow-md border-bronze-500/30' : ''}">
       
       <!-- Top Gold Accent Line on Card Hover -->
       <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-bronze-600 via-bronze-400 to-bronze-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
       <!-- Photo Frame -->
-      <div class="relative w-full ${isDirector ? 'h-80' : 'h-72'} bg-ink-900 rounded border border-ink-800 overflow-hidden flex items-center justify-center shadow-inner group-hover:border-bronze-600/50 transition-colors">
+      <div class="relative w-full ${isFeatured ? 'h-80' : 'h-72'} bg-ink-900 rounded border border-ink-800 overflow-hidden flex items-center justify-center shadow-inner group-hover:border-bronze-600/50 transition-colors">
         
         <!-- Fallback Placeholder (shown until the photo loads, or if it is missing) -->
         <div class="text-ink-400 text-center p-6 flex flex-col items-center justify-center">
@@ -106,6 +114,17 @@ export async function renderLeadership(container) {
           <!-- Operations and Secretariat -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             ${teamMembers.map(member => renderCard(member, false)).join('')}
+          </div>
+
+          <!-- Patron & Ex-Officio Academic Advisory -->
+          <div class="pt-8 border-t border-ink-200/80 space-y-6">
+            <div class="text-center max-w-xl mx-auto">
+              <span class="text-xs uppercase tracking-[0.2em] text-bronze-700 font-bold font-sans">Academic Guidance</span>
+              <h3 class="font-serif text-2xl text-ink-900 mt-1">Patron &amp; Advisory</h3>
+            </div>
+            <div class="flex justify-center">
+              ${renderCard(patron, true)}
+            </div>
           </div>
 
         </div>
