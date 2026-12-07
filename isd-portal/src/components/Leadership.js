@@ -1,8 +1,8 @@
 export async function renderLeadership(container) {
   const patron = {
-    name: "Dr. Mark Ochieng Oduor",
-    role: "Chairman, Academic Advisory Council",
-    desk: "Ex-Officio Patron",
+    name: "Dr. Ochieng' M. Oduor",
+    role: "Patron",
+    desk: "Patron",
     photoUrl: "/dr-mark-oduor.jpg",
     bio: "Providing senior academic guidance, overseeing research rigor, and bridging ISD with university networks and student diplomacy chapters."
   };
@@ -116,11 +116,11 @@ export async function renderLeadership(container) {
             ${teamMembers.map(member => renderCard(member, false)).join('')}
           </div>
 
-          <!-- Patron & Ex-Officio Academic Advisory -->
+          <!-- Patron -->
           <div class="pt-8 border-t border-ink-200/80 space-y-6">
             <div class="text-center max-w-xl mx-auto">
               <span class="text-xs uppercase tracking-[0.2em] text-bronze-700 font-bold font-sans">Academic Guidance</span>
-              <h3 class="font-serif text-2xl text-ink-900 mt-1">Patron &amp; Advisory</h3>
+              <h3 class="font-serif text-2xl text-ink-900 mt-1">Patron</h3>
             </div>
             <div class="flex justify-center">
               ${renderCard(patron, true)}
