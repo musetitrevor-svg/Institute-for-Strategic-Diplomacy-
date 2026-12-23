@@ -2,71 +2,86 @@
 import { DESKS } from '../../config/constants.js';
 
 /**
- * Renders the six-desk grid as compact, uniform thumbnails with interactive filtering.
+ * Renders the eight-desk grid as compact, uniform thumbnails with interactive filtering.
  * Uses plain-language descriptions and fallbacks for data consistency.
  * @param {HTMLElement} container
  */
 export function renderDeskGrid(container) {
   if (!container) return;
 
-  // Static plain-language fallback list matching ISD's official six research desks
+  // Static plain-language fallback list matching ISD's official eight research desks
   const DEFAULT_DESKS = [
     {
       name: "Foreign Policy",
       category: "Statecraft",
       head: "Rebecca Wanjiku",
-      scope: "Analyzing foreign policy decisions, diplomatic strategies, and sovereign relations across East Africa and international partners.",
-      icon: "🌐"
+      scope: "Analyzing foreign policy decisions, diplomatic strategies, and sovereign relations across East Africa and international partners."
     },
     {
       name: "Global Security",
       category: "Statecraft",
       head: "George Ndungu",
-      scope: "Tracking regional peace operations, counter-terrorism, maritime safety, and conflict prevention dynamics.",
-      icon: "🛡️"
+      scope: "Tracking regional peace operations, counter-terrorism, maritime safety, and conflict prevention dynamics."
     },
     {
       name: "IPE & Development",
       category: "Academic",
       head: "Derick Abuti",
-      scope: "Examining regional trade corridors, infrastructure investments, public debt, and economic integration.",
-      icon: "📈"
+      scope: "Examining regional trade corridors, infrastructure investments, public debt, and economic integration."
     },
     {
       name: "Multilateralism",
       category: "Academic",
       head: "Penina Maina",
-      scope: "Studying international bodies like the UN, AU, EAC, and IGAD to evaluate global cooperation and treaty frameworks.",
-      icon: "🏛️"
+      scope: "Studying international bodies like the UN, AU, EAC, and IGAD to evaluate global cooperation and treaty frameworks."
     },
     {
       name: "Cyber Diplomacy",
       category: "Statecraft",
       head: "Lordin Maangi",
-      scope: "Focusing on digital sovereignty, cybersecurity policies, AI governance, and technology regulations.",
-      icon: "🔒"
+      scope: "Focusing on digital sovereignty, cybersecurity policies, AI governance, and technology regulations."
     },
     {
       name: "Diplomatic Practice",
       category: "Statecraft",
       head: "Stanley Kasuti",
-      scope: "Reviewing modern negotiation techniques, protocol standards, public diplomacy, and bilateral talks.",
-      icon: "🖋️"
+      scope: "Reviewing modern negotiation techniques, protocol standards, public diplomacy, and bilateral talks."
+    },
+    {
+      name: "Climate & Environmental Diplomacy",
+      category: "Statecraft",
+      head: "Lead Pending",
+      scope: "Tracking climate negotiations, transboundary water governance, green energy transitions, and climate-induced security risks."
+    },
+    {
+      name: "Gender & Cultural Diplomacy",
+      category: "Academic",
+      head: "Lead Pending",
+      scope: "Advancing Women, Peace & Security (WPS), inclusive representation, cultural statecraft, soft power, and youth civic engagement."
     }
   ];
 
   // Merge imported constant DESKS with plain-language fallbacks
-  const sourceDesks = Array.isArray(DESKS) && DESKS.length > 0 ? DESKS : DEFAULT_DESKS;
+  const importedDesks = Array.isArray(DESKS) && DESKS.length > 0 ? DESKS : [];
+  const mergedDesks = importedDesks.length > 0
+    ? importedDesks.map((d, index) => {
+        const fallback = DEFAULT_DESKS[index] || DEFAULT_DESKS[0];
+        return {
+          name: d.name || fallback.name,
+          category: d.category || fallback.category,
+          head: d.head || d.lead || fallback.head,
+          scope: d.scope || d.description || fallback.scope
+        };
+      })
+    : DEFAULT_DESKS;
 
-  const desks = sourceDesks.map((d, index) => {
-    const fallback = DEFAULT_DESKS[index] || DEFAULT_DESKS[0];
-    return {
-      name: d.name || fallback.name,
-      category: d.category || fallback.category,
-      head: d.head || d.lead || fallback.head,
-      scope: d.scope || d.description || fallback.scope,
-      icon: d.icon || fallback.icon
-    };
+  // Ensure the two new desks are included even if constants.js has not been updated yet
+  const desks = [...mergedDesks];
+  DEFAULT_DESKS.slice(6).forEach((newDesk) => {
+    const exists = desks.some(
+      (d) => d.name.toLowerCase() === newDesk.name.toLowerCase()
+    );
+    if (!exists) desks.push(newDesk);
   });
 
   container.innerHTML = `
@@ -77,18 +92,18 @@ export function renderDeskGrid(container) {
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-ink-200 pb-6">
           <div>
             <p class="text-xs uppercase tracking-[0.25em] text-bronze-600 font-bold">Specialized Divisions</p>
-            <h2 class="font-serif text-3xl md:text-4xl text-ink-900 mt-1">The Six Research Desks</h2>
+            <h2 class="font-serif text-3xl md:text-4xl text-ink-900 mt-1">The Eight Research Desks</h2>
             <p class="text-ink-600 text-sm mt-1 max-w-2xl font-light">
-              Our research output is divided across six specialized desks, providing focused analysis on critical regional and global issues.
+              Our research output is divided across eight specialized desks, providing focused analysis on critical regional and global issues.
             </p>
           </div>
           <span class="text-xs text-ink-500 uppercase tracking-wider font-semibold">
-            Structure: <strong class="text-bronze-700">&bull; 6 Active Desks</strong>
+            Structure: <strong class="text-bronze-700">&bull; ${desks.length} Active Desks</strong>
           </span>
         </div>
 
-        <!-- 6-Desk Compact Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-ink-200 border border-ink-200 rounded-lg overflow-hidden shadow-xs">
+        <!-- 8-Desk Compact Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-ink-200 border border-ink-200 rounded-lg overflow-hidden shadow-xs">
           ${desks.map(desk => `
             <div 
               data-desk-name="${desk.name}"
@@ -102,8 +117,8 @@ export function renderDeskGrid(container) {
                   <span class="text-[11px] tracking-[0.18em] uppercase text-bronze-700 group-hover:text-bronze-400 font-bold">
                     ${desk.category}
                   </span>
-                  <span class="text-base text-bronze-600 group-hover:text-bronze-400 font-bold transform group-hover:translate-x-1 transition-transform">
-                    ➔
+                  <span class="text-sm text-bronze-600 group-hover:text-bronze-400 font-bold transform group-hover:translate-x-1 transition-transform" aria-hidden="true">
+                    &rarr;
                   </span>
                 </div>
 
