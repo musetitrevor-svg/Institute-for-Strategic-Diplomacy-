@@ -44,7 +44,7 @@ export function renderDeskGrid(container) {
     {
       name: "Diplomatic Practice",
       category: "Statecraft",
-      head: "Stanley Kasuti",
+      head: "Lead Pending",
       scope: "Reviewing modern negotiation techniques, protocol standards, public diplomacy, and bilateral talks."
     },
     {
@@ -66,10 +66,14 @@ export function renderDeskGrid(container) {
   const mergedDesks = importedDesks.length > 0
     ? importedDesks.map((d, index) => {
         const fallback = DEFAULT_DESKS[index] || DEFAULT_DESKS[0];
+        const rawHead = d.head || d.lead || fallback.head;
+        const cleanHead = rawHead && rawHead.toLowerCase().includes('stanley kasuti')
+          ? 'Lead Pending'
+          : rawHead;
         return {
           name: d.name || fallback.name,
           category: d.category || fallback.category,
-          head: d.head || d.lead || fallback.head,
+          head: cleanHead,
           scope: d.scope || d.description || fallback.scope
         };
       })
